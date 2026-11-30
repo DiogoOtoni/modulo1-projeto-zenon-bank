@@ -3,6 +3,7 @@ package br.com.zenon;
 import br.com.zenon.Transaction;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -17,7 +18,17 @@ public class Main {
         var recipient2 = new TransactionCustomer("C873221189", new BigDecimal("6510099.11"), new BigDecimal("7360101.63"));
         var transaction2 = new Transaction(2, TransactionType.CASH_OUT, new BigDecimal("850002.52"), origin2, recipient2,true,  false);
 
-        IO.println(transaction1);
-        IO.println(transaction2);
+        //IO.println(transaction1);
+        //IO.println(transaction2);
+
+        var pathCsv = "data/sourceArchive-data.csv";
+
+        IO.println(" ------------ ---------------- ------------------ ---------------------------- ");
+
+        var transactionInjestor = new TransactionIngestor();
+
+        List<Transaction> transactions = transactionInjestor.read(pathCsv);
+
+        transactions.stream().limit(10).forEach(IO::println);
     }
 }
