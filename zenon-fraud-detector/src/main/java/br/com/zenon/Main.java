@@ -9,26 +9,39 @@ import java.util.List;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
+        //branch2();
+        //branch3();
+        branch4();
+    }
 
-        var origin1 = new TransactionCustomer("C1231006815", new BigDecimal("170136.6"), new BigDecimal("160296.36"));
-        var recipient1 = new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0"));
-        var transaction1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"), origin1, recipient1, false,  false);
-
-        var origin2 = new TransactionCustomer("C1280323807", new BigDecimal("850002.52"), new BigDecimal("0.0"));
-        var recipient2 = new TransactionCustomer("C873221189", new BigDecimal("6510099.11"), new BigDecimal("7360101.63"));
-        var transaction2 = new Transaction(2, TransactionType.CASH_OUT, new BigDecimal("850002.52"), origin2, recipient2,true,  false);
-
-        //IO.println(transaction1);
-        //IO.println(transaction2);
-
-        var pathCsv = "data/sourceArchive-data.csv";
-
-        IO.println(" ------------ ---------------- ------------------ ---------------------------- ");
-
+    static void branch4(){
+        var pathCsv = "data/paysim_with_bad_data.csv";
         var transactionInjestor = new TransactionIngestor();
 
         List<Transaction> transactions = transactionInjestor.read(pathCsv);
 
+        IO.println(transactions.size());
+
+        transactions.forEach(IO::println);
+    }
+
+    static void branch3(){
+        var pathCsv = "data/sourceArchive-data.csv";
+        var transactionInjestor = new TransactionIngestor();
+        List<Transaction> transactions = transactionInjestor.read(pathCsv);
         transactions.stream().limit(10).forEach(IO::println);
+    }
+
+    static void branch2() {
+        var origin1 = new TransactionCustomer("C1231006815", new BigDecimal("170136.6"), new BigDecimal("160296.36"));
+        var recipient1 = new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0"));
+        var transaction1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"), origin1, recipient1, false, false);
+
+        var origin2 = new TransactionCustomer("C1280323807", new BigDecimal("850002.52"), new BigDecimal("0.0"));
+        var recipient2 = new TransactionCustomer("C873221189", new BigDecimal("6510099.11"), new BigDecimal("7360101.63"));
+        var transaction2 = new Transaction(2, TransactionType.CASH_OUT, new BigDecimal("850002.52"), origin2, recipient2, true, false);
+
+        //IO.println(transaction1);
+        //IO.println(transaction2);
     }
 }
