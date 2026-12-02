@@ -12,6 +12,8 @@ import java.util.Scanner;
 
 public class TransactionIngestor {
 
+    public static final int FRAUD_LIMIT = 50000;
+
     public List<Transaction> read(String filename){
         Path path = Path.of(filename);
 
@@ -22,7 +24,7 @@ public class TransactionIngestor {
             return lines
                     .stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(FRAUD_LIMIT)
                     .map(this::parseTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
@@ -32,38 +34,7 @@ public class TransactionIngestor {
             throw new RuntimeException("ERROR RUNTIME EXCEPTION", ex);
         }
     }
-    /**
-    public List<Transaction> dataIngestor(String archiveName){
-        List<Transaction> transactions = new ArrayList<>();
 
-        try (FileInputStream fis = new FileInputStream(archiveName)){
-            Scanner scanner = new Scanner(fis);
-
-            int lineCount = 0;
-            while (scanner.hasNextLine()){
-                String line = scanner.nextLine();
-                lineCount++;
-
-                if (lineCount == 1){
-                    continue;
-                    //primeira linha
-                }
-                if (lineCount > 1001){
-                    break;
-                }
-
-                var transaction = parseTransaction(line);
-
-                transactions.add(transaction);
-            }
-
-        }catch (Exception ex){
-            new RuntimeException("ERROR RUNTIME EXCEPTION", ex);
-        }
-
-        return transactions;
-    }
-    */
     private Optional<Transaction> parseTransaction(String line) {
         try {
 

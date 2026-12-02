@@ -1,9 +1,8 @@
 package br.com.zenon;
 
-import br.com.zenon.Transaction;
-
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -11,7 +10,32 @@ public class Main {
     static void main() {
         //branch2();
         //branch3();
-        branch4();
+        //branch4();
+        branch5();
+    }
+
+    static void branch5(){
+        var pathCsv = "data/sourceArchive-data.csv";
+        var transactionInjestor = new TransactionIngestor();
+        List<Transaction> transactions = transactionInjestor.read(pathCsv);
+        var fraudAnalyzer = new FraudAnalyzer(transactions);
+
+        IO.println("1 - Total de Fraudes: " + fraudAnalyzer.countFrauds());
+
+        IO.println("2 - Fraudes de maior valor: " );
+        List<BigDecimal> topValueAmount = fraudAnalyzer.topValueAmountFrauds(3);
+        topValueAmount.forEach(amount -> IO.println("%.2f".formatted(amount)));
+
+        IO.println("3 - Clientes Suspeitos: ");
+        List<String> suspectClients = fraudAnalyzer.suspectNamesFrauds(5);
+        suspectClients.forEach(IO::println);
+
+        IO.println("4 - Prejuízo Total: " + fraudAnalyzer.totalValueFrauds());
+
+        IO.println("5 - Fraudes por Tipo: ");
+        Map<TransactionType, Long> fraudCountByType = fraudAnalyzer.fraudsByType();
+        fraudCountByType.forEach((type, count) -> IO.println("- %s: %d".formatted(type, count)));
+
     }
 
     static void branch4(){
