@@ -3,6 +3,7 @@ package br.com.zenon;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -12,7 +13,21 @@ public class Main {
         //branch3();
         //branch4();
         //branch5();
-        branch6();
+        //branch6();
+        branch7();
+    }
+
+    static void branch7(){
+        var pathCsv = "data/sourceArchive-data.csv";
+        var transactionReport = new TransactionReport();
+        TransactionReport.Statistics statistics = transactionReport.generateReport(pathCsv);
+
+        IO.println("""
+                Total de linhas: %d
+                "Total de fraudes: %d
+                "Valor total transacionado: %.2f
+                """.formatted(statistics.totalTransactions(), statistics.totalFrauds(), statistics.totalAmount()));
+
 
     }
 
