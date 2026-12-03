@@ -11,7 +11,38 @@ public class Main {
         //branch2();
         //branch3();
         //branch4();
-        branch5();
+        //branch5();
+        branch6();
+
+    }
+
+    static void branch6(){
+        var pathCsv = "data/sourceArchive-data.csv";
+        var transactionInjestor = new TransactionIngestor();
+        List<Transaction> transactions = transactionInjestor.read(pathCsv);
+
+        TransactionRepository transactionRepository;
+
+        transactionRepository = new TransactionListRepository(transactions);
+        IO.println(transactionRepository.findByClientName("C1231006815"));
+        IO.println(transactionRepository.findByClientName("C12345"));
+
+        long startTimeList = System.nanoTime();
+        transactionRepository.findByClientName("C1868032458")
+                .ifPresentOrElse(IO::println, () -> IO.println("NAO ENCONTRADO E NAO MEDIDO"));
+        long endTimeList = System.nanoTime();
+
+        IO.println("Tempo de busca: (ms) " + ((endTimeList - startTimeList) / 1_000_000.0));
+
+
+        transactionRepository = new TransactionMapRepository(transactions);
+
+        long startTimeMap = System.nanoTime();
+        transactionRepository.findByClientName("C1868032458")
+                .ifPresentOrElse(IO::println, () -> IO.println("NAO ENCONTRADO E NAO MEDIDO"));
+        long endTimeMap = System.nanoTime();
+
+        IO.println("Tempo de busca: (ms) " + ((endTimeMap - startTimeMap) / 1_000_000.0));
     }
 
     static void branch5(){
