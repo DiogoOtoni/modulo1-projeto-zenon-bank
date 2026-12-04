@@ -1,23 +1,57 @@
 package br.com.zenon;
 
 import java.math.BigDecimal;
-import java.util.List;
-import java.util.Map;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.*;
 import java.util.stream.Stream;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
+    static void main(String[] args) {
         //branch2();
         //branch3();
         //branch4();
         //branch5();
         //branch6();
-        branch7();
+        //branch7();
+        String language = (args.length > 0 ? args[0] : "pt");
+        branch8(language);
     }
 
-    static void branch7(){
+    private static void branch8(String args0) {
+        String language = args0;
+        var locale = Locale.of(language);
+
+        var integerFormatter = NumberFormat.getIntegerInstance(locale);
+        var currencyFormatter = DecimalFormat.getCurrencyInstance(locale);
+        currencyFormatter.setCurrency(Currency.getInstance("USD"));
+
+        var resourceBundle = ResourceBundle.getBundle("report", locale);
+
+        var pathCsv = "data/sourceArchive-data.csv";
+        var transactionReport = new TransactionReport();
+        TransactionReport.Statistics statistics = transactionReport.generateReport(pathCsv);
+
+        String fmtTotalTransactions = integerFormatter.format(statistics.totalTransactions());
+        String fmtTotalFrauds = integerFormatter.format(statistics.totalFrauds());
+        String fmtTotalAmount = currencyFormatter.format(statistics.totalAmount());
+
+        String msgTotalTransactions = resourceBundle.getString("label.total.transactions");
+        String msgTotalFrauds = resourceBundle.getString("label.total.frauds");
+        String msgTotalAmount = resourceBundle.getString("label.total.amount");
+
+        IO.println("""
+                %s: %s
+                %s: %s
+                %s: %s
+                """.formatted(msgTotalTransactions, fmtTotalTransactions,
+                msgTotalFrauds, fmtTotalFrauds,
+                msgTotalAmount, fmtTotalAmount));
+    }
+
+    private static void branch7(){
         var pathCsv = "data/sourceArchive-data.csv";
         var transactionReport = new TransactionReport();
         TransactionReport.Statistics statistics = transactionReport.generateReport(pathCsv);
@@ -31,7 +65,7 @@ public class Main {
 
     }
 
-    static void branch6(){
+    private static void branch6(){
         var pathCsv = "data/sourceArchive-data.csv";
         var transactionInjestor = new TransactionIngestor();
         List<Transaction> transactions = transactionInjestor.read(pathCsv);
@@ -60,7 +94,7 @@ public class Main {
         IO.println("Tempo de busca: (ms) " + ((endTimeMap - startTimeMap) / 1_000_000.0));
     }
 
-    static void branch5(){
+    private static void branch5(){
         var pathCsv = "data/sourceArchive-data.csv";
         var transactionInjestor = new TransactionIngestor();
         List<Transaction> transactions = transactionInjestor.read(pathCsv);
@@ -84,7 +118,7 @@ public class Main {
 
     }
 
-    static void branch4(){
+    private static void branch4(){
         var pathCsv = "data/paysim_with_bad_data.csv";
         var transactionInjestor = new TransactionIngestor();
 
@@ -95,14 +129,14 @@ public class Main {
         transactions.forEach(IO::println);
     }
 
-    static void branch3(){
+    private static void branch3(){
         var pathCsv = "data/sourceArchive-data.csv";
         var transactionInjestor = new TransactionIngestor();
         List<Transaction> transactions = transactionInjestor.read(pathCsv);
         transactions.stream().limit(10).forEach(IO::println);
     }
 
-    static void branch2() {
+    private static void branch2() {
         var origin1 = new TransactionCustomer("C1231006815", new BigDecimal("170136.6"), new BigDecimal("160296.36"));
         var recipient1 = new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0"));
         var transaction1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"), origin1, recipient1, false, false);
