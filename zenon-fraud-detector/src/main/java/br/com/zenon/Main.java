@@ -16,8 +16,14 @@ public class Main {
         //branch5();
         //branch6();
         //branch7();
-        String language = (args.length > 0 ? args[0] : "pt");
-        branch8(language);
+        //String language = (args.length > 0 ? args[0] : "pt");
+        //branch8(language);
+        
+        branch9();
+    }
+
+    private static void branch9() {
+
     }
 
     private static void branch8(String args0) {

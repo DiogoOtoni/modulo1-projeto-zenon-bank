@@ -1,0 +1,17 @@
+services:
+  db.zenon.frauds:
+    image: mysql:9
+    restart: always
+    container_name: zenon_frauds_container
+    environment:
+      MYSQL_DATABASE: zenon_frauds
+      MYSQL_USER: zenonAdmin
+      MYSQL_PASSWORD: senha123
+      MYSQL_ROOT_PASSWORD: senha123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql.zenon.frauds:/var/lib/mysql
+
+volumes:
+  mysql.zenon.frauds:
